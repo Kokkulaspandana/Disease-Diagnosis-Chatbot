@@ -50,32 +50,97 @@ input{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(165,216,222,
 input::placeholder{color:#7fb3ba}
 button.send{border:0;background:linear-gradient(135deg,var(--cyan),var(--green));color:#04222a;font-weight:900;padding:0 22px;border-radius:999px;cursor:pointer;min-height:46px;font-family:inherit}
 .note{color:var(--mut);font-size:13px;line-height:1.65;margin-top:22px;max-width:520px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px}
+.gcard{background:rgba(255,255,255,.05);border:1px solid rgba(165,216,222,.22);border-radius:20px;overflow:hidden;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+.gcard:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(0,0,0,.4)}
+.gcard img{width:100%;height:190px;object-fit:cover;display:block}
+.gcard div{padding:16px 18px}.gcard b{display:block;font-size:16px;margin-bottom:6px}.gcard span{color:var(--mut);font-size:13.5px;line-height:1.55}
+.heroimg{margin-top:26px;border-radius:20px;overflow:hidden;border:1px solid rgba(165,216,222,.28);box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.heroimg img{width:100%;height:230px;object-fit:cover;display:block}
+.blob{position:fixed;border-radius:50%;filter:blur(80px);opacity:.35;pointer-events:none;z-index:-1;animation:float 9s ease-in-out infinite}
+.blob.a{width:380px;height:380px;background:#0891b2;top:-120px;right:6%}
+.blob.b{width:320px;height:320px;background:#059669;bottom:-100px;left:2%;animation-delay:-4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(28px)}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.show{opacity:1;transform:none}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.marquee{overflow:hidden;margin-top:54px;border-top:1px solid rgba(165,216,222,.18);border-bottom:1px solid rgba(165,216,222,.18);padding:14px 0;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee div{display:flex;gap:38px;width:max-content;animation:scroll 26s linear infinite;color:var(--mut);font-weight:700;white-space:nowrap}
+.marquee b{color:var(--cyan)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.step{background:rgba(255,255,255,.05);border:1px solid rgba(165,216,222,.22);border-radius:20px;padding:22px}
+.step i{display:flex;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--green));color:#04222a;font-style:normal;font-weight:900;align-items:center;justify-content:center;margin-bottom:14px}
+.step b{display:block;font-size:16px;margin-bottom:6px}.step span{color:var(--mut);font-size:13.5px;line-height:1.6}
+h2.sec{font-size:30px;margin:56px 0 6px;font-weight:900}h2.sec span{color:var(--cyan)}
+p.secsub{color:var(--mut);margin:0}
+.badge-float{position:absolute;background:rgba(8,47,54,.9);border:1px solid rgba(52,211,153,.5);border-radius:14px;padding:10px 14px;font-size:12.5px;font-weight:700;box-shadow:0 16px 34px rgba(0,0,0,.4);animation:float 5s ease-in-out infinite;z-index:2}
+.badge-float small{display:block;color:var(--green)}
+.phonewrap{position:relative}
+.bf1{top:-18px;left:-24px}.bf2{bottom:70px;right:-20px;animation-delay:-2.5s}
+@media(max-width:860px){.steps{grid-template-columns:1fr}.bf1{left:0}.bf2{right:0}}
+@media(max-width:860px){.gallery{grid-template-columns:1fr}}
 footer{text-align:center;color:var(--mut);font-size:13px;margin-top:44px}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.blob{position:fixed;border-radius:50%;filter:blur(80px);opacity:.35;pointer-events:none;z-index:-1;animation:float 9s ease-in-out infinite}
+.blob.a{width:380px;height:380px;background:#0891b2;top:-120px;right:6%}
+.blob.b{width:320px;height:320px;background:#059669;bottom:-100px;left:2%;animation-delay:-4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(28px)}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.show{opacity:1;transform:none}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.marquee{overflow:hidden;margin-top:54px;border-top:1px solid rgba(165,216,222,.18);border-bottom:1px solid rgba(165,216,222,.18);padding:14px 0;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee div{display:flex;gap:38px;width:max-content;animation:scroll 26s linear infinite;color:var(--mut);font-weight:700;white-space:nowrap}
+.marquee b{color:var(--cyan)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.step{background:rgba(255,255,255,.05);border:1px solid rgba(165,216,222,.22);border-radius:20px;padding:22px}
+.step i{display:flex;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--green));color:#04222a;font-style:normal;font-weight:900;align-items:center;justify-content:center;margin-bottom:14px}
+.step b{display:block;font-size:16px;margin-bottom:6px}.step span{color:var(--mut);font-size:13.5px;line-height:1.6}
+h2.sec{font-size:30px;margin:56px 0 6px;font-weight:900}h2.sec span{color:var(--cyan)}
+p.secsub{color:var(--mut);margin:0}
+.badge-float{position:absolute;background:rgba(8,47,54,.9);border:1px solid rgba(52,211,153,.5);border-radius:14px;padding:10px 14px;font-size:12.5px;font-weight:700;box-shadow:0 16px 34px rgba(0,0,0,.4);animation:float 5s ease-in-out infinite;z-index:2}
+.badge-float small{display:block;color:var(--green)}
+.phonewrap{position:relative}
+.bf1{top:-18px;left:-24px}.bf2{bottom:70px;right:-20px;animation-delay:-2.5s}
+@media(max-width:860px){.steps{grid-template-columns:1fr}.bf1{left:0}.bf2{right:0}}
 @media(max-width:860px){.hero{grid-template-columns:1fr}h1{font-size:38px}.msgs{height:340px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ecg path{stroke-dashoffset:0}}
-</style></head><body><div class="wrap">
+</style></head><body><div class="blob a"></div><div class="blob b"></div><div class="wrap">
 <nav><div class="logo"><span class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg></span><div>MediChat AI<small>Disease Diagnosis Chatbot</small></div></div>
 <a href="https://github.com/Kokkulaspandana/Disease-Diagnosis-Chatbot">View Code on GitHub</a></nav>
-<section class="hero"><div>
+<section class="hero"><div class="reveal">
 <div class="eyebrow">AI · NLP · Healthcare</div>
 <h1>Your symptoms,<br><span>understood by AI.</span></h1>
 <p class="lead">Describe how you feel in plain words. MediChat analyses your symptoms and suggests the most likely disease — with precautions and diet guidance, in seconds.</p>
 <svg class="ecg" width="100%" height="54" viewBox="0 0 520 54" preserveAspectRatio="none" aria-hidden="true"><path d="M0 27 H90 L110 27 L125 8 L145 46 L160 27 H250 L270 27 L285 4 L305 50 L320 27 H420 L440 27 L455 10 L472 44 L485 27 H520"/></svg>
-<div class="stats">
-<div class="stat"><b>TensorFlow</b><span>ML Model</span></div>
-<div class="stat"><b>NLP</b><span>Symptom Parsing</span></div>
-<div class="stat"><b>Django</b><span>Backend</span></div>
-</div>
-<div class="chips"><span>Python</span><span>Django</span><span>TensorFlow</span><span>NLP</span><span>MySQL</span><span>Diet Suggestions</span><span>Appointment Booking</span></div>
+<div class="heroimg"><img src="images/doctor-tablet.jpg" alt="Doctor using a tablet for digital healthcare"></div>
 <p class="note"><strong style="color:#fff">Live demo:</strong> this page shows the chat experience with sample responses. The complete Django + TensorFlow application is in the GitHub repository. Student project — not medical advice, always consult a doctor.</p>
 </div>
-<div class="phone">
+<div class="phonewrap reveal"><div class="badge-float bf1">AI Confidence<small>up to 82% in demo</small></div><div class="badge-float bf2">Diet + Precautions<small>with every result</small></div><div class="phone tilt">
 <div class="phone-head"><div class="avatar">M</div><div><b>MediChat Assistant</b><small>● Online — replies instantly</small></div></div>
 <div class="msgs" id="msgs"></div>
 <div class="quick" id="quick"></div>
 <form id="form"><input id="input" placeholder="Type your symptoms…" aria-label="Type your symptoms"><button class="send" type="submit">Send</button></form>
-</div></section>
+</div></div></section>
+<div class="marquee" aria-hidden="true"><div>
+<span><b>Fever</b> · Cough · Headache · Acidity · Joint Pain · Skin Allergy · Migraine · Diabetes Check ·</span>
+<span><b>Fever</b> · Cough · Headache · Acidity · Joint Pain · Skin Allergy · Migraine · Diabetes Check ·</span>
+</div></div>
+<h2 class="sec reveal">How it <span>works</span></h2>
+<p class="secsub reveal">Three simple steps from symptoms to guidance.</p>
+<section class="steps">
+<div class="step reveal tilt"><i>1</i><b>Describe symptoms</b><span>Type how you feel in plain words — no medical terms needed. NLP understands your message.</span></div>
+<div class="step reveal tilt"><i>2</i><b>AI predicts disease</b><span>The TensorFlow model matches your symptoms against trained patterns and shows a confidence score.</span></div>
+<div class="step reveal tilt"><i>3</i><b>Get care guidance</b><span>Receive precautions, a diet plan, and an option to book a doctor appointment.</span></div>
+</section>
+<h2 class="sec reveal">Inside the <span>project</span></h2>
+<p class="secsub reveal">Built as a complete healthcare application, not just a chat window.</p>
+<section class="gallery">
+<div class="gcard reveal tilt"><img src="images/medical-tech.jpg" alt="Technology in modern medicine"><div><b>AI Symptom Analysis</b><span>NLP understands symptoms in plain language and the TensorFlow model predicts the likely disease.</span></div></div>
+<div class="gcard reveal tilt"><img src="images/healthy-diet.jpg" alt="Fresh vegetables for a healthy diet"><div><b>Diet Suggestions</b><span>Every diagnosis comes with precautions and a simple diet plan to support recovery.</span></div></div>
+<div class="gcard reveal tilt"><img src="images/doctor-tablet.jpg" alt="Doctor reviewing patient details on a tablet"><div><b>Doctor Appointment</b><span>Book an appointment with a doctor directly from the application when needed.</span></div></div>
+</section>
 <footer>Built by Spandana Kokkula · MCA, Osmania University · <a href="https://kokkulaspandana.github.io/Portfolio/" style="color:var(--cyan);text-decoration:none;font-weight:700">Portfolio</a></footer>
 </div>
 <script>
@@ -109,4 +174,14 @@ add("Hello, I'm <b>MediChat</b> 👋 Tell me your symptoms and I'll suggest a po
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();
  const v=document.getElementById('input').value.trim();if(!v)return;
  add(v.replace(/</g,'&lt;'),'user');document.getElementById('input').value='';reply(v);});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ document.addEventListener('mousemove',e=>{
+  const el=e.target.closest('.tilt');document.querySelectorAll('.tilt').forEach(x=>{if(x!==el)x.style.transform='';});
+  if(!el)return;const r=el.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  el.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-4px)`;
+ });
+}
 </script></body></html>
