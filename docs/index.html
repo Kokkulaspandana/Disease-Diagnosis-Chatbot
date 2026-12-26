@@ -1,94 +1,112 @@
-<html>
-<head>
-<title>Disease Diagnosis</title>
-<meta http-equiv="content-type" content="text/html; charset=utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediChat AI | Disease Diagnosis Chatbot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;padding:0;background:#151515;text-align:justify;font:13px "Trebuchet MS",Arial,Helvetica,sans-serif;color:#7F7772}
-h1,h2,h3{margin:0;text-decoration:none;font-weight:normal;color:#CF3822}
-h1{letter-spacing:-2px;font-size:2.2em}h2{letter-spacing:-2px;font-size:2em}
-a{color:#FFFFFF;text-decoration:none}a:hover{color:#FF5134}
-#header{max-width:900px;margin:0 auto;padding:28px 20px 6px}
-#menu{max-width:1020px;margin:0 auto;overflow:hidden}
-#menu ul{margin:0;padding:0;list-style:none}
-#menu li{display:inline;text-transform:uppercase}
-#menu a{display:block;float:left;padding:18px 30px 10px 15px;font-family:Arial,Helvetica,sans-serif;font-size:1em;font-weight:bold;color:#FFFFFF}
-#menu a:hover{color:#FF5134}
-#page{max-width:900px;margin:0 auto;padding:10px 20px 40px}
-.title h2{margin:14px 0}
-.entry{color:#fff;font-size:15px;line-height:1.8}
-table{border-collapse:collapse;margin:18px auto;color:#fff}
-th,td{border:1px solid #626262;padding:8px 16px;text-align:center}
-.chatbox{border:2px solid #434343;background:#1e1e1e;padding:18px;margin-top:26px}
-.chatbox h2{font-size:1.6em;margin-bottom:12px}
-#msgs{height:300px;overflow-y:auto;background:#111;border:1px solid #434343;padding:14px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:85%;padding:10px 13px;font-size:14px;line-height:1.55;color:#fff}
-.bot{background:#2a2a2a;align-self:flex-start;border-left:3px solid orange}
-.user{background:#3a2a1a;align-self:flex-end;border-right:3px solid pink;text-align:left}
-.msg b{color:orange}
-.quick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.quick button{background:#2a2a2a;color:#fff;border:1px solid #626262;padding:8px 14px;cursor:pointer;font-family:inherit;min-height:36px}
-.quick button:hover{color:#FF5134;border-color:#FF5134}
-form{display:flex;gap:10px}
-input{flex:1;padding:10px;border:1px solid #626262;background:#fff;font:normal 1em "Trebuchet MS",Arial,sans-serif;color:#000}
-button.send{background:#CF3822;color:#fff;border:0;padding:0 24px;font-weight:bold;cursor:pointer;min-height:44px}
-.note{color:#b8aca4;font-size:13px;margin-top:14px;line-height:1.6}
-footer{text-align:center;color:#7F7772;padding:20px;font-size:13px}
-:focus-visible{outline:2px solid orange;outline-offset:2px}
-</style>
-</head>
-<body>
-<div id="wrapper">
-  <div id="header"><div id="logo">
-    <h1><font color="orange">Disease Diagnosis using Chatbot</font></h1>
-    <marquee><font color="pink" size="4">Disease Diagnosis</font></marquee>
-  </div></div>
-  <div id="menu"><ul>
-    <li><a href="#">Home</a></li>
-    <li><a href="#chat">Chatbot</a></li>
-    <li><a href="https://github.com/Kokkulaspandana/Disease-Diagnosis-Chatbot">View Code</a></li>
-    <li><a href="https://kokkulaspandana.github.io/Portfolio/">Portfolio</a></li>
-  </ul></div>
-  <div id="page"><div id="content"><div class="post">
-    <div class="title"><h2>Disease Diagnosis</h2></div>
-    <div class="entry">
-      <center><font size="4" color="white">About Disease Diagnosis</font></center>
-      <table border="1" align="center">
-        <tr><th>Algorithm</th><th>Technology</th><th>Features</th></tr>
-        <tr><td>TensorFlow / NLP</td><td>Python, Django, MySQL</td><td>Symptom Chat, Diet, Appointment</td></tr>
-      </table>
-      <p><font color="white">Disease Diagnosis using Chatbot &amp; Machine Learning Algorithms. The chatbot understands user symptoms in natural language and predicts the possible disease, along with precautions and diet suggestions.</font></p>
-    </div>
-    <div class="chatbox" id="chat">
-      <h2>Chat with the Bot</h2>
-      <div id="msgs"></div>
-      <div class="quick" id="quick"></div>
-      <form id="form"><input id="input" placeholder="Enter your symptoms… e.g. fever and cough" aria-label="Enter your symptoms"><button class="send" type="submit">Send</button></form>
-      <p class="note">Live demo with sample responses. The complete Django + TensorFlow application code is in the GitHub repository. This is a student project, not medical advice — always consult a doctor.</p>
-    </div>
-  </div></div></div>
-  <footer>Built by Spandana Kokkula · MCA, Osmania University</footer>
+:root{--bg:#062a30;--panel:#0a3a41;--cyan:#22d3ee;--green:#34d399;--ink:#ecfeff;--mut:#a5d8de}
+*{box-sizing:border-box}body{margin:0;font-family:Figtree,"Noto Sans",system-ui,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#0e5a63,transparent),radial-gradient(700px 500px at -10% 110%,#083f4d,transparent),var(--bg);color:var(--ink);min-height:100vh}
+.wrap{max-width:1140px;margin:0 auto;padding:26px 22px 44px}
+nav{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;font-size:20px}
+.logo .mark{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--green));display:flex;align-items:center;justify-content:center;color:#04222a}
+.logo small{display:block;font-size:11px;color:var(--mut);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+nav a{color:var(--cyan);font-weight:700;text-decoration:none;border:1px solid rgba(34,211,238,.45);padding:10px 16px;border-radius:999px;font-size:14px}
+nav a:hover{background:rgba(34,211,238,.12)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;margin-top:52px;align-items:center}
+.eyebrow{color:var(--green);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+h1{font-size:54px;line-height:1.05;margin:14px 0 18px;font-weight:900}
+h1 span{color:var(--cyan)}
+.lead{color:var(--mut);font-size:17px;line-height:1.7;max-width:520px}
+.ecg{margin:26px 0 6px}
+.ecg path{stroke:var(--green);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 3.2s ease forwards infinite}
+@keyframes draw{0%{stroke-dashoffset:900}55%{stroke-dashoffset:0}100%{stroke-dashoffset:-900}}
+.stats{display:flex;gap:14px;margin-top:24px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.05);border:1px solid rgba(165,216,222,.22);border-radius:16px;padding:14px 18px;min-width:128px}
+.stat b{display:block;font-size:20px;color:#fff}.stat span{color:var(--mut);font-size:12px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{border:1px solid rgba(165,216,222,.3);color:var(--mut);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.phone{background:linear-gradient(180deg,#0d454e,#082f36);border:1px solid rgba(165,216,222,.28);border-radius:28px;box-shadow:0 30px 70px rgba(0,0,0,.45);overflow:hidden}
+.phone-head{padding:18px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(165,216,222,.18)}
+.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--cyan));display:flex;align-items:center;justify-content:center;color:#04222a;font-weight:900}
+.phone-head b{display:block}.phone-head small{color:var(--green);font-weight:700}
+.msgs{height:380px;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:86%;padding:12px 15px;border-radius:18px;font-size:14.5px;line-height:1.6;animation:in .35s cubic-bezier(.22,1,.36,1)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bot{background:rgba(255,255,255,.08);border:1px solid rgba(165,216,222,.18);border-bottom-left-radius:5px;align-self:flex-start}
+.user{background:linear-gradient(135deg,#0891b2,#059669);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+.msg b{color:var(--cyan)}.user b{color:#fff}
+.result{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.4);border-radius:14px;padding:12px;margin-top:10px}
+.result .d{font-size:17px;font-weight:900;color:#fff}
+.bar{height:8px;background:rgba(255,255,255,.14);border-radius:999px;margin:8px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:999px;transition:width .8s ease}
+.typing{display:flex;gap:5px;padding:14px 16px}.typing i{width:8px;height:8px;border-radius:50%;background:var(--cyan);animation:b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,100%{transform:none;opacity:.5}50%{transform:translateY(-5px);opacity:1}}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 14px}
+.quick button{background:transparent;border:1px solid rgba(34,211,238,.5);color:var(--cyan);font-weight:700;font-size:12.5px;padding:9px 13px;border-radius:999px;cursor:pointer;min-height:38px;font-family:inherit}
+.quick button:hover{background:rgba(34,211,238,.14)}
+form{display:flex;gap:10px;padding:16px 18px;border-top:1px solid rgba(165,216,222,.18)}
+input{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(165,216,222,.3);border-radius:999px;padding:13px 18px;color:#fff;font:inherit;font-size:14.5px}
+input::placeholder{color:#7fb3ba}
+button.send{border:0;background:linear-gradient(135deg,var(--cyan),var(--green));color:#04222a;font-weight:900;padding:0 22px;border-radius:999px;cursor:pointer;min-height:46px;font-family:inherit}
+.note{color:var(--mut);font-size:13px;line-height:1.65;margin-top:22px;max-width:520px}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:44px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}h1{font-size:38px}.msgs{height:340px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ecg path{stroke-dashoffset:0}}
+</style></head><body><div class="wrap">
+<nav><div class="logo"><span class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg></span><div>MediChat AI<small>Disease Diagnosis Chatbot</small></div></div>
+<a href="https://github.com/Kokkulaspandana/Disease-Diagnosis-Chatbot">View Code on GitHub</a></nav>
+<section class="hero"><div>
+<div class="eyebrow">AI · NLP · Healthcare</div>
+<h1>Your symptoms,<br><span>understood by AI.</span></h1>
+<p class="lead">Describe how you feel in plain words. MediChat analyses your symptoms and suggests the most likely disease — with precautions and diet guidance, in seconds.</p>
+<svg class="ecg" width="100%" height="54" viewBox="0 0 520 54" preserveAspectRatio="none" aria-hidden="true"><path d="M0 27 H90 L110 27 L125 8 L145 46 L160 27 H250 L270 27 L285 4 L305 50 L320 27 H420 L440 27 L455 10 L472 44 L485 27 H520"/></svg>
+<div class="stats">
+<div class="stat"><b>TensorFlow</b><span>ML Model</span></div>
+<div class="stat"><b>NLP</b><span>Symptom Parsing</span></div>
+<div class="stat"><b>Django</b><span>Backend</span></div>
+</div>
+<div class="chips"><span>Python</span><span>Django</span><span>TensorFlow</span><span>NLP</span><span>MySQL</span><span>Diet Suggestions</span><span>Appointment Booking</span></div>
+<p class="note"><strong style="color:#fff">Live demo:</strong> this page shows the chat experience with sample responses. The complete Django + TensorFlow application is in the GitHub repository. Student project — not medical advice, always consult a doctor.</p>
+</div>
+<div class="phone">
+<div class="phone-head"><div class="avatar">M</div><div><b>MediChat Assistant</b><small>● Online — replies instantly</small></div></div>
+<div class="msgs" id="msgs"></div>
+<div class="quick" id="quick"></div>
+<form id="form"><input id="input" placeholder="Type your symptoms…" aria-label="Type your symptoms"><button class="send" type="submit">Send</button></form>
+</div></section>
+<footer>Built by Spandana Kokkula · MCA, Osmania University · <a href="https://kokkulaspandana.github.io/Portfolio/" style="color:var(--cyan);text-decoration:none;font-weight:700">Portfolio</a></footer>
 </div>
 <script>
 const cases=[
-{keys:["fever","cough","cold","sore throat"],disease:"Common Cold / Viral Flu",conf:"82%",advice:"Rest, drink plenty of fluids, and take paracetamol for fever. See a doctor if fever lasts more than 3 days.",diet:"Warm soups, ginger tea, citrus fruits; avoid cold drinks."},
-{keys:["headache","vomiting","nausea","light"],disease:"Migraine",conf:"78%",advice:"Rest in a dark, quiet room and stay hydrated. Consult a doctor if headaches are frequent.",diet:"Regular meals, avoid caffeine excess and processed foods."},
-{keys:["stomach","acidity","heartburn","gas"],disease:"Acidity / Gastritis",conf:"80%",advice:"Eat smaller meals, avoid lying down right after eating, and reduce spicy/oily food.",diet:"Banana, curd rice, coconut water; avoid chilli and fried items."},
-{keys:["joint","knee","pain","swelling"],disease:"Arthritis (possible)",conf:"71%",advice:"Gentle exercise, warm compress, and maintain a healthy weight. Get checked by an orthopaedic doctor.",diet:"Turmeric milk, leafy greens, omega-3 rich foods."},
-{keys:["itching","rash","skin","allergy"],disease:"Skin Allergy",conf:"76%",advice:"Avoid the trigger, do not scratch, and use a mild moisturiser. See a dermatologist if it spreads.",diet:"Plenty of water, avoid known allergen foods."},
-{keys:["tired","thirst","urine","weight loss"],disease:"Diabetes (possible)",conf:"74%",advice:"Please get a blood sugar test done and consult a doctor for confirmation.",diet:"Reduce sugar and refined carbs; add fibre-rich vegetables."}
+{keys:["fever","cough","cold","sore throat"],disease:"Common Cold / Viral Flu",conf:82,advice:"Rest, drink plenty of fluids, and take paracetamol for fever. See a doctor if fever lasts more than 3 days.",diet:"Warm soups, ginger tea, citrus fruits; avoid cold drinks."},
+{keys:["headache","vomiting","nausea","light"],disease:"Migraine",conf:78,advice:"Rest in a dark, quiet room and stay hydrated. Consult a doctor if headaches are frequent.",diet:"Regular meals, avoid caffeine excess and processed foods."},
+{keys:["stomach","acidity","heartburn","gas"],disease:"Acidity / Gastritis",conf:80,advice:"Eat smaller meals, avoid lying down right after eating, and reduce spicy/oily food.",diet:"Banana, curd rice, coconut water; avoid chilli and fried items."},
+{keys:["joint","knee","pain","swelling"],disease:"Arthritis (possible)",conf:71,advice:"Gentle exercise, warm compress, and maintain a healthy weight. Get checked by an orthopaedic doctor.",diet:"Turmeric milk, leafy greens, omega-3 rich foods."},
+{keys:["itching","rash","skin","allergy"],disease:"Skin Allergy",conf:76,advice:"Avoid the trigger, do not scratch, and use a mild moisturiser. See a dermatologist if it spreads.",diet:"Plenty of water, avoid known allergen foods."},
+{keys:["tired","thirst","urine","weight loss"],disease:"Diabetes (possible)",conf:74,advice:"Please get a blood sugar test done and consult a doctor for confirmation.",diet:"Reduce sugar and refined carbs; add fibre-rich vegetables."}
 ];
 const msgs=document.getElementById('msgs'),quick=document.getElementById('quick');
-function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.innerHTML=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
-function reply(text){const t=text.toLowerCase();const c=cases.find(c=>c.keys.some(k=>t.includes(k)));
- setTimeout(()=>{if(c){add(`Based on your symptoms, the most likely disease is <b>${c.disease}</b> (confidence ${c.conf}).<br><br><b>Precautions:</b> ${c.advice}<br><b>Diet:</b> ${c.diet}`,'bot');}
- else{add("I could not match those symptoms in this demo. Try <b>fever and cough</b>, <b>headache and vomiting</b>, or <b>stomach acidity</b>.",'bot');}},600);}
-add("Hello! I am the <b>Disease Diagnosis Chatbot</b>. Please enter your symptoms.",'bot');
+function add(html,who){const d=document.createElement('div');d.className='msg '+who;d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
+function reply(text){
+ const t=add('<span class="typing" style="padding:0"><i></i><i></i><i></i></span>','bot');
+ const c=cases.find(c=>c.keys.some(k=>text.toLowerCase().includes(k)));
+ setTimeout(()=>{
+  if(c){t.innerHTML=`Based on your symptoms, here is my analysis:
+   <div class="result"><div class="d">${c.disease}</div>
+   <div class="bar"><i style="width:0"></i></div><small>Confidence ${c.conf}%</small></div>
+   <br><b>Precautions:</b> ${c.advice}<br><b>Diet:</b> ${c.diet}`;
+   requestAnimationFrame(()=>{t.querySelector('.bar i').style.width=c.conf+'%';});}
+  else{t.innerHTML="I could not match those symptoms in this demo. Try <b>fever and cough</b>, <b>headache and vomiting</b>, or <b>stomach acidity</b>.";}
+  msgs.scrollTop=msgs.scrollHeight;
+ },900);
+}
+add("Hello, I'm <b>MediChat</b> 👋 Tell me your symptoms and I'll suggest a possible diagnosis with precautions and diet tips.",'bot');
 ["Fever and cough","Headache and vomiting","Stomach acidity","Joint pain","Skin itching"].forEach(q=>{
- const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>{add(q,'user');reply(q);};quick.appendChild(b);});
+ const b=document.createElement('button');b.type='button';b.textContent=q;
+ b.onclick=()=>{add(q,'user');reply(q);};quick.appendChild(b);});
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();
  const v=document.getElementById('input').value.trim();if(!v)return;
  add(v.replace(/</g,'&lt;'),'user');document.getElementById('input').value='';reply(v);});
-</script>
-</body>
-</html>
+</script></body></html>
